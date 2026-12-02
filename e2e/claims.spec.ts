@@ -461,7 +461,8 @@ test('Exhibit 4: a below-threshold set fails, names the guarantee as computation
   expect(text).toContain('Diffie-Hellman problem on P-256');
   expect(text).toContain('computational, not information-theoretic');
   expect(text).not.toContain('every plaintext is equally consistent');
-  expect(text).toContain(`${picked} parties learn nothing.`);
+  expect(text).toContain('unconditional secrecy for bare Shamir sharing');
+  expect(text).not.toContain('parties learn nothing');
   // The plaintext must NOT appear anywhere on the page.
   expect(await page.locator('body').innerText()).not.toContain(secret);
 
@@ -586,11 +587,11 @@ test('Exhibit 4: the Lagrange weights on screen are the real coefficients for th
 // Exhibit 5 — the security model
 // ---------------------------------------------------------------------------
 
-test('Exhibit 5: the compromise verdict flips exactly at the threshold', async ({ page }) => {
+test('Exhibit 5: the compromise verdict flips independently of outage tolerance', async ({ page }) => {
   const { t, n } = await readScheme(page);
   const slider = page.locator('#compromised');
   const outcome = page.locator('section[aria-label="Security analysis"] .meta').first();
-  const consequence = page.locator('section[aria-label="Security analysis"] .meta').nth(1);
+  const availability = page.locator('#availability');
 
   await slider.focus();
   // Walk up to t-1 compromised parties: still safe.
@@ -599,11 +600,9 @@ test('Exhibit 5: the compromise verdict flips exactly at the threshold', async (
   await expect(slider).toHaveValue(String(t - 1));
   await expect(outcome).toHaveClass(/\bgood\b/);
   await expect(outcome).toHaveText(
-    `Compromising ${t - 1}/${n} parties stays below threshold and does not reveal plaintext.`
+    `Compromising ${t - 1}/${n} parties leaves too few shares to decrypt through this protocol. Confidentiality in this exhibit relies on computational assumptions.`
   );
-  await expect(consequence).toContainText(
-    `Single point of failure removed: at least ${t} parties must cooperate`
-  );
+  await expect(availability).toContainText(`up to ${n - t} unavailable parties`);
 
   // One more compromise reaches the threshold.
   await slider.press('ArrowRight');
@@ -612,9 +611,28 @@ test('Exhibit 5: the compromise verdict flips exactly at the threshold', async (
   await expect(outcome).toHaveText(
     `Compromising ${t}/${n} parties reaches threshold and can break confidentiality.`
   );
-  await expect(consequence).toContainText(
-    `${t} compromised parties now meets the threshold of ${t}; confidentiality can be broken.`
-  );
+  await expect(availability).toContainText(`up to ${n - t} unavailable parties`);
+});
+
+test('keyboard focus survives consecutive threshold changes and key generation', async ({ page }) => {
+  const slider = page.locator('#threshold');
+  await slider.focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(slider).toBeFocused();
+  await expect(page.locator('#availability')).toContainText('1 unavailable party');
+  await page.keyboard.press('ArrowRight');
+  await expect(slider).toBeFocused();
+  await expect(slider).toHaveValue('5');
+  await expect(page.locator('#availability')).toContainText('all 5 parties are required');
+
+  const generate = page.locator('#run-dkg');
+  await generate.focus();
+  await page.keyboard.press('Enter');
+  await expect(generate).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(page.locator('#reset')).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(generate).toBeFocused();
 });
 
 test('Exhibit 5: the trusted-dealer contrast states the problem DKG solves', async ({ page }) => {

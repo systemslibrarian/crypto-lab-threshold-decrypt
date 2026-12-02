@@ -23,6 +23,7 @@ import {
 } from './threshold';
 
 let app: HTMLDivElement;
+let busyControlId: string | null = null;
 
 type Recovery = { ok: boolean; title: string; detail: string };
 
@@ -389,7 +390,26 @@ const renderProofChecks = (): string => {
   </div>`;
 };
 
+const focusedControlSelector = (): string | null => {
+  const active = document.activeElement;
+  if (!(active instanceof HTMLElement) || !app.contains(active)) return null;
+  if (active.id) return `#${CSS.escape(active.id)}`;
+  for (const name of ['data-party', 'data-viz-share', 'data-dealer', 'data-voter', 'data-election-party']) {
+    const value = active.getAttribute(name);
+    if (value !== null) return `[${name}="${CSS.escape(value)}"]`;
+  }
+  return null;
+};
+
+const actionDisabled = (id: string, unavailable = false): string => {
+  if (unavailable) return 'disabled';
+  if (!state.busy) return '';
+  // While work is pending, keep the initiating button in the keyboard order.
+  return busyControlId === id ? 'aria-disabled="true"' : 'disabled';
+};
+
 const render = (): void => {
+  const focusedControl = focusedControlSelector();
   const steps = stepState();
   const canEncrypt = steps.keys;
   const canPartial = steps.encrypted;
@@ -451,7 +471,7 @@ const render = (): void => {
           </div>
           <aside class="cl-hero-why" aria-label="Why it matters">
             <span class="cl-hero-why-label">WHY IT MATTERS</span>
-            <p class="cl-hero-why-text">No single party ever holds the decryption key, so no lone insider or stolen laptop can read the data. Requiring a quorum removes single points of failure while any t-1 colluding parties still learn nothing.</p>
+            <p class="cl-hero-why-text">With at least two shares required, a single party cannot decrypt through this protocol. A t-of-n quorum tolerates up to n − t unavailable parties. Below the threshold, the P-256 exhibit relies on computational confidentiality.</p>
           </aside>
         </div>
         <ol class="steps" aria-label="Demo progress">${stepsHtml}</ol>
@@ -551,8 +571,8 @@ const render = (): void => {
           <input id="message" type="text" value="${escapeHtml(state.message)}" autocomplete="off" ${canEncrypt ? '' : 'disabled'} />
         </label>
         <div class="actions">
-          <button id="encrypt" ${!canEncrypt || state.busy ? 'disabled' : ''}>Encrypt to group</button>
-          <button id="solo-fail" class="ghost" ${!canPartial || state.busy ? 'disabled' : ''}>Attempt solo decryption</button>
+          <button id="encrypt" ${actionDisabled('encrypt', !canEncrypt)}>Encrypt to group</button>
+          <button id="solo-fail" class="ghost" ${actionDisabled('solo-fail', !canPartial)}>Attempt solo decryption</button>
         </div>
         ${
           state.ciphertext
@@ -578,8 +598,8 @@ const render = (): void => {
           'Non-interactive zero-knowledge proof: convinces a verifier a statement is true while leaking nothing else, in a single message with no back-and-forth.'
         )}. Verifying it needs only public values.</p>
         <div class="actions">
-          <button id="generate-partials" ${!canPartial || state.busy ? 'disabled' : ''}>Generate partials</button>
-          <button id="verify-proofs" class="ghost" ${state.partials.length === 0 || state.busy ? 'disabled' : ''}>Verify NIZK proofs</button>
+          <button id="generate-partials" ${actionDisabled('generate-partials', !canPartial)}>Generate partials</button>
+          <button id="verify-proofs" class="ghost" ${actionDisabled('verify-proofs', state.partials.length === 0)}>Verify NIZK proofs</button>
           <button id="inject-cheat" class="ghost" ${state.partials.length === 0 || state.busy ? 'disabled' : ''}>Inject cheating partial</button>
         </div>
         <div class="tokens" role="status" aria-live="polite" aria-label="Partial decryption status">
@@ -649,7 +669,7 @@ const render = (): void => {
             }${quorumMet ? ' · quorum met' : ''}</span>
           </div>
           <div class="actions">
-            <button id="recover" ${state.busy ? 'disabled' : ''}>Attempt recovery</button>
+            <button id="recover" ${actionDisabled('recover')}>Attempt recovery</button>
             <button id="select-quorum" class="ghost" ${state.busy ? 'disabled' : ''}>${
               state.verified ? `Auto-select ${state.threshold} verified` : `Auto-select ${state.threshold}`
             }</button>
@@ -710,12 +730,10 @@ const render = (): void => {
             aria-valuenow="${state.compromised}" aria-valuemin="0" aria-valuemax="${state.participants}" />
         </label>
         <p class="meta ${state.compromised >= state.threshold ? 'bad' : 'good'}" aria-live="polite">${comparison.compromisedPartyOutcome}</p>
-        <p class="meta">${
-          failure.singlePointOfFailureRemoved
-            ? `Single point of failure removed: at least ${state.threshold} parties must cooperate, and any ${state.threshold - 1} acting alone — even if compromised — learn nothing.`
-            : state.threshold < 2
-              ? 'With t below 2, a single party could decrypt — this is not a real threshold scheme.'
-              : `${state.compromised} compromised ${state.compromised === 1 ? 'party' : 'parties'} now meets the threshold of ${state.threshold}; confidentiality can be broken.`
+        <p id="availability" class="meta" aria-live="polite">${
+          failure.unavailablePartiesTolerated === 0
+            ? `Availability: all ${state.participants} parties are required. A single unavailable party prevents decryption.`
+            : `Availability: up to ${failure.unavailablePartiesTolerated} unavailable ${failure.unavailablePartiesTolerated === 1 ? 'party' : 'parties'} can be tolerated. At least ${state.threshold} parties must supply valid partial decryptions.`
         }</p>
         <div class="grid cards">
           <article class="card"><h3>HashiCorp Vault</h3><p>Shamir unseal splits the <em>unseal</em> key — which encrypts the root key — so one operator cannot unseal a sealed Vault alone.</p></article>
@@ -731,11 +749,18 @@ const render = (): void => {
   bind();
   const election = state.election;
   bindElection(election, () => state.dkg, render, () => state.election === election);
+  if (focusedControl) {
+    const replacement = app.querySelector<HTMLElement>(focusedControl);
+    const fallback = focusedControl === '#reset' ? app.querySelector<HTMLElement>('#run-dkg') : null;
+    (replacement ?? fallback)?.focus({ preventScroll: true });
+  }
 };
 
 const withBusy = async (work: (current: () => boolean) => Promise<void>): Promise<void> => {
+  if (state.busy) return;
   const target = state;
   const generation = ++pipelineGeneration;
+  busyControlId = document.activeElement?.id ?? null;
   target.busy = true;
   render();
   const current = (): boolean => state === target && pipelineGeneration === generation;
@@ -744,6 +769,7 @@ const withBusy = async (work: (current: () => boolean) => Promise<void>): Promis
   } finally {
     if (current()) {
       target.busy = false;
+      busyControlId = null;
       render();
     }
   }
@@ -796,7 +822,6 @@ const bind = (): void => {
     retireMessageBoundEvidence(message.value);
     render();
     const replacement = document.querySelector<HTMLInputElement>('#message');
-    replacement?.focus();
     if (selectionStart !== null && selectionEnd !== null) {
       replacement?.setSelectionRange(selectionStart, selectionEnd);
     }
@@ -1089,7 +1114,7 @@ const bind = (): void => {
           title: 'Below threshold — nothing to combine',
           detail: `${chosen.length} of ${threshold} selected. The ${gap} missing ${
             gap === 1 ? 'partial decryption cannot be produced' : 'partial decryptions cannot be produced'
-          } by the parties present: deriving xᵢ·c1 from the absent party's public share g^xᵢ and the ciphertext's c1 is a Diffie-Hellman problem on P-256. So the guarantee here is computational, not information-theoretic — this page publishes the group key, every public share and c1, and those together already fix the shared point uniquely. Only the bare Shamir sharing in Exhibit 0 hides its secret unconditionally. ${chosen.length} parties learn nothing.`
+          } through the protocol with the shares present. Deriving an absent party’s xᵢ·c1 from its public share g^xᵢ and the ciphertext’s c1 is a Diffie-Hellman problem on P-256. The guarantee here is computational, not information-theoretic: the published group public key and c1 already fix the shared point uniquely. Exhibit 0 shows unconditional secrecy for bare Shamir sharing with uniformly random coefficients and fewer than t private shares.`
         };
         return;
       }

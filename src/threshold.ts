@@ -62,7 +62,7 @@ export type ThresholdFailureAnalysis = {
   cooperatingParties: number;
   compromisedParties: number;
   canDecrypt: boolean;
-  singlePointOfFailureRemoved: boolean;
+  unavailablePartiesTolerated: number;
   summary: string;
 };
 
@@ -285,11 +285,11 @@ export const buildThresholdComparison = (
   fewerThanThresholdOutcome:
     cooperatingParties >= threshold
       ? `${cooperatingParties} parties meet threshold ${threshold}, so the ciphertext shared secret can be recovered.`
-      : `${cooperatingParties} parties are below threshold ${threshold}, so decryption fails and plaintext stays hidden.`,
+      : `${cooperatingParties} parties are below threshold ${threshold}, so the protocol cannot combine enough partial decryptions.`,
   compromisedPartyOutcome:
     compromisedParties >= threshold
       ? `Compromising ${compromisedParties}/${participants} parties reaches threshold and can break confidentiality.`
-      : `Compromising ${compromisedParties}/${participants} parties stays below threshold and does not reveal plaintext.`,
+      : `Compromising ${compromisedParties}/${participants} parties leaves too few shares to decrypt through this protocol. Confidentiality in this exhibit relies on computational assumptions.`,
   deployments: [
     'Threshold HSM clusters for key escrow resistance and quorum-based unsealing.',
     'age-compatible workflows where private decryption authority is split across operators.',
@@ -304,7 +304,6 @@ export const analyzeThresholdFailure = (
   compromisedParties: number
 ): ThresholdFailureAnalysis => {
   const canDecrypt = cooperatingParties >= threshold;
-  const singlePointOfFailureRemoved = threshold > 1 && compromisedParties < threshold;
   const summary = canDecrypt
     ? `Threshold met: ${cooperatingParties} of ${participants} parties can decrypt.`
     : `Threshold not met: ${cooperatingParties} of ${participants} parties cannot decrypt.`;
@@ -313,7 +312,7 @@ export const analyzeThresholdFailure = (
     cooperatingParties,
     compromisedParties,
     canDecrypt,
-    singlePointOfFailureRemoved,
+    unavailablePartiesTolerated: participants - threshold,
     summary
   };
 };

@@ -152,15 +152,19 @@ describe('Threshold decryption end-to-end', () => {
 });
 
 describe('Threshold failure analysis', () => {
-  it('reports availability and single-point-of-failure removal', () => {
+  it('calculates outage tolerance independently of the compromise count', () => {
     const met = analyzeThresholdFailure(3, 5, 3, 1);
     expect(met.canDecrypt).toBe(true);
-    expect(met.singlePointOfFailureRemoved).toBe(true);
+    expect(met.unavailablePartiesTolerated).toBe(2);
 
     const short = analyzeThresholdFailure(3, 5, 2, 1);
     expect(short.canDecrypt).toBe(false);
 
     const breached = analyzeThresholdFailure(3, 5, 3, 3);
-    expect(breached.singlePointOfFailureRemoved).toBe(false);
+    expect(breached.unavailablePartiesTolerated).toBe(2);
+
+    const unanimous = analyzeThresholdFailure(5, 5, 4, 0);
+    expect(unanimous.canDecrypt).toBe(false);
+    expect(unanimous.unavailablePartiesTolerated).toBe(0);
   });
 });
