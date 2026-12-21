@@ -1,0 +1,61 @@
+{
+  "checkedUtc": "2026-12-21T13:05:15.670765+00:00",
+  "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
+  "records": [
+    {
+      "catalogId": "CL3920",
+      "catalogRowAtCheck": 4178,
+      "doi": "10.1145/359168.359176",
+      "title": "How to share a secret",
+      "authors": [
+        "Adi Shamir"
+      ],
+      "year": 1979,
+      "publisher": "Association for Computing Machinery (ACM)",
+      "venue": "Communications of the ACM",
+      "volume": "22",
+      "issue": "11",
+      "crossrefPages": "612-613",
+      "officialSource": "https://dl.acm.org/doi/10.1145/359168.359176",
+      "crossrefSource": "https://api.crossref.org/works/10.1145/359168.359176",
+      "repositorySource": "https://dspace.mit.edu/entities/publication/91c51bfc-5678-409c-80c5-44ce8fcdbadf",
+      "editionNote": "The DOI identifies the November 1979 CACM article, pages 612–613. The MIT repository provides a separate May 1979 technical memo, MIT-LCS-TM-134, used only to corroborate title and author; no publisher-PDF equivalence inferred.",
+      "publisherLandingStatus": "Unavailable through the browsing tool; publisher-deposited Crossref metadata verified."
+    },
+    {
+      "doi": "10.1109/TIT.1985.1057074",
+      "crossrefDoi": "10.1109/tit.1985.1057074",
+      "title": "A public key cryptosystem and a signature scheme based on discrete logarithms",
+      "crossrefTitle": [
+        "A public key cryptosystem and a signature scheme based on discrete logarithms"
+      ],
+      "authors": [
+        "T. Elgamal"
+      ],
+      "crossrefAuthors": [
+        {
+          "given": "T.",
+          "family": "Elgamal",
+          "sequence": "first",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        }
+      ],
+      "year": 1985,
+      "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+      "venue": "IEEE Transactions on Information Theory",
+      "crossrefPages": "469-472",
+      "officialSource": "https://doi.org/10.1109/TIT.1985.1057074",
+      "crossrefSource": "https://api.crossref.org/works/10.1109/TIT.1985.1057074",
+      "catalogId": "CL21369",
+      "catalogRowAtCheck": 46169,
+      "citation": "T. Elgamal. A public key cryptosystem and a signature scheme based on discrete logarithms. IEEE Transactions on Information Theory, 1985, pp. 469-472.",
+      "primaryLandingStatus": "Publisher landing was unavailable during this pass; DOI registry metadata and catalog identity checked."
+    }
+  ]
+}

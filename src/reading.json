@@ -1,0 +1,18 @@
+[
+  {
+    "label": "Shamir secret sharing",
+    "citation": "Adi Shamir. How to share a secret. Communications of the ACM 22(11), 1979, pp. 612-613.",
+    "doi": "10.1145/359168.359176",
+    "catalogId": "CL3920",
+    "checkedUtc": "2026-12-21",
+    "note": "Original publication of the threshold sharing construction used in the lab."
+  },
+  {
+    "citation": "T. Elgamal. A public key cryptosystem and a signature scheme based on discrete logarithms. IEEE Transactions on Information Theory, 1985, pp. 469-472.",
+    "doi": "10.1109/TIT.1985.1057074",
+    "catalogId": "CL21369",
+    "checkedUtc": "2026-12-21",
+    "label": "ElGamal construction",
+    "note": "Original construction reference for the group-based encryption example; the lab separately describes its curve-group adaptation."
+  }
+]
