@@ -1,5 +1,5 @@
 {
-  "checkedUtc": "2026-12-21T13:05:15.670765+00:00",
+  "checkedUtc": "2026-12-22T02:44:25.136850+00:00",
   "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
   "records": [
     {
@@ -56,6 +56,84 @@
       "catalogRowAtCheck": 46169,
       "citation": "T. Elgamal. A public key cryptosystem and a signature scheme based on discrete logarithms. IEEE Transactions on Information Theory, 1985, pp. 469-472.",
       "primaryLandingStatus": "Publisher landing was unavailable during this pass; DOI registry metadata and catalog identity checked."
+    },
+    {
+      "doi": "10.1109/SFCS.1987.4",
+      "crossrefDoi": "10.1109/sfcs.1987.4",
+      "title": "A practical scheme for non-interactive verifiable secret sharing",
+      "authors": [
+        "Paul Feldman"
+      ],
+      "editors": [],
+      "year": 1987,
+      "publisher": "IEEE",
+      "citation": "Paul Feldman. A practical scheme for non-interactive verifiable secret sharing. 28th Annual Symposium on Foundations of Computer Science, pp. 427–438, 1987.",
+      "officialSource": "https://doi.org/10.1109/SFCS.1987.4",
+      "crossrefSource": "https://api.crossref.org/works/10.1109/SFCS.1987.4",
+      "catalogId": "CL18417",
+      "checkedUtc": "2026-12-22T02:44:25.136238+00:00",
+      "catalogRowAtCheck": 43401,
+      "catalogIdentityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Work/edition identity only; no PDF byte-equivalence claim."
+    },
+    {
+      "doi": "10.1007/3-540-48071-4_7",
+      "crossrefDoi": "10.1007/3-540-48071-4_7",
+      "title": "Wallet Databases with Observers",
+      "authors": [
+        "David Chaum",
+        "Torben Pryds Pedersen"
+      ],
+      "editors": [],
+      "year": 1993,
+      "publisher": "Springer Berlin Heidelberg",
+      "citation": "David Chaum, Torben Pryds Pedersen. Wallet Databases with Observers. CRYPTO ’92, LNCS 740, pp. 89–105, 1993.",
+      "officialSource": "https://link.springer.com/chapter/10.1007/3-540-48071-4_7",
+      "crossrefSource": "https://api.crossref.org/works/10.1007/3-540-48071-4_7",
+      "catalogId": "CL22473",
+      "checkedUtc": "2026-12-22T02:44:25.136818+00:00",
+      "primaryMetadataSource": "https://link.springer.com/chapter/10.1007/3-540-48071-4_7",
+      "editionNote": "CRYPTO 1992 proceedings published in 1993. Crossref omits the publication year; the year follows the publisher citation and copyright, not the 2001 archive date.",
+      "catalogRowAtCheck": 47937,
+      "catalogIdentityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Work/edition identity only; no PDF byte-equivalence claim."
     }
-  ]
+  ],
+  "catalogSelection": {
+    "checkedUtc": "2026-12-22T02:44:25.136846+00:00",
+    "method": "Direct fit to the existing construction and secure implementation, preferring original publications and normative standards; venue and catalog review status considered. Bibliographic selection does not confer scientific review credit.",
+    "records": [
+      {
+        "doi": "10.1145/359168.359176",
+        "catalogId": "CL3920",
+        "catalogRowAtCheck": 4178,
+        "catalogReviewStatusAtCheck": "Reviewed",
+        "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Work/edition identity only; no PDF byte-equivalence claim.",
+        "selectionReason": "Original publication of the threshold sharing construction used in the lab."
+      },
+      {
+        "doi": "10.1109/TIT.1985.1057074",
+        "catalogId": "CL21369",
+        "catalogRowAtCheck": 46169,
+        "catalogReviewStatusAtCheck": "Reviewed",
+        "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Work/edition identity only; no PDF byte-equivalence claim.",
+        "selectionReason": "Original construction reference for the group-based encryption example; the lab separately describes its curve-group adaptation."
+      },
+      {
+        "doi": "10.1109/SFCS.1987.4",
+        "catalogId": "CL18417",
+        "catalogRowAtCheck": 43401,
+        "catalogReviewStatusAtCheck": "Not reviewed",
+        "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Work/edition identity only; no PDF byte-equivalence claim.",
+        "selectionReason": "Feldman’s original verifiable secret-sharing construction grounds the coefficient commitments and share checks in the key-sharing layer. The lab separately defines its distributed dealing and threshold-decryption composition."
+      },
+      {
+        "doi": "10.1007/3-540-48071-4_7",
+        "catalogId": "CL22473",
+        "catalogRowAtCheck": 47937,
+        "catalogReviewStatusAtCheck": "Not reviewed",
+        "identityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Work/edition identity only; no PDF byte-equivalence claim.",
+        "selectionReason": "Original source of the Chaum–Pedersen equality-of-discrete-logarithms proof used to verify partial decryptions. The lab separately specifies its non-interactive transcript and curve-group adaptation."
+      }
+    ]
+  },
+  "enrichmentScope": "Minimum-four current catalog work selection for original constructions, their security proofs and relevant implementation standards. Extensions and comparison readings are explicitly distinguished from the implemented lab; no cryptanalytic curation or change to scientific acceptance states."
 }

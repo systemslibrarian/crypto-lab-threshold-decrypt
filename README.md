@@ -82,6 +82,8 @@ npm run build   # type-check and produce the production bundle
 
 - **Shamir secret sharing.** Adi Shamir. How to share a secret. Communications of the ACM 22(11), 1979, pp. 612-613. [doi:10.1145/359168.359176](https://doi.org/10.1145/359168.359176). Original publication of the threshold sharing construction used in the lab.
 - **ElGamal construction.** T. Elgamal. A public key cryptosystem and a signature scheme based on discrete logarithms. IEEE Transactions on Information Theory, 1985, pp. 469-472. [doi:10.1109/TIT.1985.1057074](https://doi.org/10.1109/TIT.1985.1057074). Original construction reference for the group-based encryption example; the lab separately describes its curve-group adaptation.
+- **The share-verification layer.** Paul Feldman. A practical scheme for non-interactive verifiable secret sharing. 28th Annual Symposium on Foundations of Computer Science, pp. 427–438, 1987. [doi:10.1109/SFCS.1987.4](https://doi.org/10.1109/SFCS.1987.4). Feldman’s original verifiable secret-sharing construction grounds the coefficient commitments and share checks in the key-sharing layer. The lab separately defines its distributed dealing and threshold-decryption composition.
+- **Chaum–Pedersen proof foundation.** David Chaum, Torben Pryds Pedersen. Wallet Databases with Observers. CRYPTO ’92, LNCS 740, pp. 89–105, 1993. [doi:10.1007/3-540-48071-4_7](https://doi.org/10.1007/3-540-48071-4_7). Original source of the Chaum–Pedersen equality-of-discrete-logarithms proof used to verify partial decryptions. The lab separately specifies its non-interactive transcript and curve-group adaptation.
 
 <!-- END GENERATED FURTHER READING -->
 

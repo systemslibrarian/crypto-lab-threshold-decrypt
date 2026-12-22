@@ -14,5 +14,21 @@
     "checkedUtc": "2026-12-21",
     "label": "ElGamal construction",
     "note": "Original construction reference for the group-based encryption example; the lab separately describes its curve-group adaptation."
+  },
+  {
+    "label": "The share-verification layer",
+    "citation": "Paul Feldman. A practical scheme for non-interactive verifiable secret sharing. 28th Annual Symposium on Foundations of Computer Science, pp. 427–438, 1987.",
+    "doi": "10.1109/SFCS.1987.4",
+    "catalogId": "CL18417",
+    "checkedUtc": "2026-12-22",
+    "note": "Feldman’s original verifiable secret-sharing construction grounds the coefficient commitments and share checks in the key-sharing layer. The lab separately defines its distributed dealing and threshold-decryption composition."
+  },
+  {
+    "label": "Chaum–Pedersen proof foundation",
+    "citation": "David Chaum, Torben Pryds Pedersen. Wallet Databases with Observers. CRYPTO ’92, LNCS 740, pp. 89–105, 1993.",
+    "doi": "10.1007/3-540-48071-4_7",
+    "catalogId": "CL22473",
+    "checkedUtc": "2026-12-22",
+    "note": "Original source of the Chaum–Pedersen equality-of-discrete-logarithms proof used to verify partial decryptions. The lab separately specifies its non-interactive transcript and curve-group adaptation."
   }
 ]
