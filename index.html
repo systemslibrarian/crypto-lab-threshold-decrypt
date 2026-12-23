@@ -142,25 +142,38 @@
 
 <section id="further-reading" aria-labelledby="further-reading-title">
     <h2 id="further-reading-title">Further reading</h2>
-    <p>Original publications and implementation standards for the constructions used in this lab.</p>
+    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
     <ul role="list">
-      <li role="listitem"><strong>Shamir secret sharing.</strong> Adi Shamir. How to share a secret. Communications of the ACM 22(11), 1979, pp. 612-613. <a href="https://doi.org/10.1145/359168.359176" target="_blank" rel="noopener noreferrer">doi:10.1145/359168.359176</a>. Original publication of the threshold sharing construction used in the lab.</li>
-      <li role="listitem"><strong>ElGamal construction.</strong> T. Elgamal. A public key cryptosystem and a signature scheme based on discrete logarithms. IEEE Transactions on Information Theory, 1985, pp. 469-472. <a href="https://doi.org/10.1109/TIT.1985.1057074" target="_blank" rel="noopener noreferrer">doi:10.1109/TIT.1985.1057074</a>. Original construction reference for the group-based encryption example; the lab separately describes its curve-group adaptation.</li>
-      <li role="listitem"><strong>The share-verification layer.</strong> Paul Feldman. A practical scheme for non-interactive verifiable secret sharing. 28th Annual Symposium on Foundations of Computer Science, pp. 427–438, 1987. <a href="https://doi.org/10.1109/SFCS.1987.4" target="_blank" rel="noopener noreferrer">doi:10.1109/SFCS.1987.4</a>. Feldman’s original verifiable secret-sharing construction grounds the coefficient commitments and share checks in the key-sharing layer. The lab separately defines its distributed dealing and threshold-decryption composition.</li>
-      <li role="listitem"><strong>Chaum–Pedersen proof foundation.</strong> David Chaum, Torben Pryds Pedersen. Wallet Databases with Observers. CRYPTO ’92, LNCS 740, pp. 89–105, 1993. <a href="https://doi.org/10.1007/3-540-48071-4_7" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-48071-4_7</a>. Original source of the Chaum–Pedersen equality-of-discrete-logarithms proof used to verify partial decryptions. The lab separately specifies its non-interactive transcript and curve-group adaptation.</li>
+      <li><strong>Shamir secret sharing.</strong> Adi Shamir. How to share a secret. Communications of the ACM 22(11), 1979, pp. 612-613. <a href="https://doi.org/10.1145/359168.359176" target="_blank" rel="noopener noreferrer">doi:10.1145/359168.359176</a>. Original publication of the threshold sharing construction used in the lab.</li>
+      <li><strong>ElGamal construction.</strong> T. Elgamal. A public key cryptosystem and a signature scheme based on discrete logarithms. IEEE Transactions on Information Theory, 1985, pp. 469-472. <a href="https://doi.org/10.1109/TIT.1985.1057074" target="_blank" rel="noopener noreferrer">doi:10.1109/TIT.1985.1057074</a>. Original construction reference for the group-based encryption example; the lab separately describes its curve-group adaptation.</li>
+      <li><strong>The share-verification layer.</strong> Paul Feldman. A practical scheme for non-interactive verifiable secret sharing. 28th Annual Symposium on Foundations of Computer Science, pp. 427–438, 1987. <a href="https://doi.org/10.1109/SFCS.1987.4" target="_blank" rel="noopener noreferrer">doi:10.1109/SFCS.1987.4</a>. Feldman’s original verifiable secret-sharing construction grounds the coefficient commitments and share checks in the key-sharing layer. The lab separately defines its distributed dealing and threshold-decryption composition.</li>
+      <li><strong>Chaum–Pedersen proof foundation.</strong> David Chaum, Torben Pryds Pedersen. Wallet Databases with Observers. CRYPTO ’92, LNCS 740, pp. 89–105, 1993. <a href="https://doi.org/10.1007/3-540-48071-4_7" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-48071-4_7</a>. Original source of the Chaum–Pedersen equality-of-discrete-logarithms proof used to verify partial decryptions. The lab separately specifies its non-interactive transcript and curve-group adaptation.</li>
+      <li><strong>Origin of threshold decryption without a trusted dealer.</strong> Torben Pryds Pedersen. A Threshold Cryptosystem without a Trusted Party. Advances in Cryptology — EUROCRYPT ’91, LNCS 547, pp. 522–526, 1991. <a href="https://doi.org/10.1007/3-540-46416-6_47" target="_blank" rel="noopener noreferrer">doi:10.1007/3-540-46416-6_47</a>. Proposes a threshold cryptosystem in which the parties generate the key themselves, each sharing its own secret verifiably, so no trusted party ever holds the whole key. This is the setup behind Exhibit 1’s DKG mode, which the lab contrasts with a single trusted dealer.</li>
+      <li><strong>Attack on key generation from parallel Feldman sharings.</strong> Rosario Gennaro, Stanisław Jarecki, Hugo Krawczyk, Tal Rabin. Secure Distributed Key Generation for Discrete-Log Based Cryptosystems. Journal of Cryptology 20(1), 2007, pp. 51–83. <a href="https://doi.org/10.1007/s00145-006-0347-3" target="_blank" rel="noopener noreferrer">doi:10.1007/s00145-006-0347-3</a>. Shows that distributed key generation built from parallel Feldman sharings (Pedersen’s Joint-Feldman protocol) lets an adversary bias the generated key away from uniform, and gives a replacement protocol that keeps it uniform. Exhibit 1’s DKG follows the same pattern: every party acts as a Feldman dealer and the shares are summed.</li>
+      <li><strong>Weak Fiat–Shamir attacks on Helios.</strong> David Bernhard, Olivier Pereira, Bogdan Warinschi. How Not to Prove Yourself: Pitfalls of the Fiat-Shamir Heuristic and Applications to Helios. Advances in Cryptology – ASIACRYPT 2012, LNCS 7658, pp. 626–643, 2012. <a href="https://doi.org/10.1007/978-3-642-34961-4_38" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-642-34961-4_38</a>. Shows that hashing only the prover’s commitment, and not the statement being proved, gives unsound proofs when a cheating prover can choose its statement, and that Helios’s use of this weak form lets malicious parties change an election result. Exhibit 6 hashes the full statement and election context into every ballot proof for this reason.</li>
+      <li><strong>Ballot-replay attack on Helios ballot secrecy.</strong> Véronique Cortier, Ben Smyth. Attacking and Fixing Helios: An Analysis of Ballot Secrecy. 2011 IEEE 24th Computer Security Foundations Symposium (CSF), pp. 297–311, 2011. <a href="https://doi.org/10.1109/csf.2011.27" target="_blank" rel="noopener noreferrer">doi:10.1109/csf.2011.27</a>. Finds a flaw in Helios 2.0, exploited in a mock election, in which an adversary casts a copy of another voter’s ballot and learns that voter’s choice from the tally, and gives a fix. Exhibit 6’s replay button tries such a copy under another voter index, and the index hashed into the proof makes it fail.</li>
     </ul>
   </section>
 
 <!-- END GENERATED FURTHER READING -->
 
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+<nav class="related-demos" aria-labelledby="related-demos-title">
+    <h2 id="related-demos-title">Related demos</h2>
+    <ul role="list">
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-shamir-gate/">Shamir Gate</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-vss-gate/">VSS Gate</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-frost-threshold/">FROST Threshold</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-paillier-gate/">Paillier Gate</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-elgamal-plain/">ElGamal Plain</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-frozen-heart/">Frozen Heart</a></li>
+    </ul>
+  </nav>
+
+<!-- END GENERATED RELATED DEMOS -->
+
 <footer class="scripture-footer">
-      <div style="margin-bottom: 0.5rem;">Related demos:
-        <a href="https://systemslibrarian.github.io/crypto-lab-shamir-gate/">shamir-gate</a> ·
-        <a href="https://systemslibrarian.github.io/crypto-lab-vss-gate/">vss-gate</a> ·
-        <a href="https://systemslibrarian.github.io/crypto-lab-frost-threshold/">frost-threshold</a> ·
-        <a href="https://systemslibrarian.github.io/crypto-lab-paillier-gate/">paillier-gate</a> ·
-        <a href="https://systemslibrarian.github.io/crypto-lab-elgamal-plain/">elgamal-plain</a>
-      </div>
       Whether you eat or drink or whatever you do, do it all for the glory of God. - 1 Corinthians 10:31
     </footer>
     <script type="module" src="/src/main.ts"></script>

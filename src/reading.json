@@ -30,5 +30,37 @@
     "catalogId": "CL22473",
     "checkedUtc": "2026-12-22",
     "note": "Original source of the Chaum–Pedersen equality-of-discrete-logarithms proof used to verify partial decryptions. The lab separately specifies its non-interactive transcript and curve-group adaptation."
+  },
+  {
+    "label": "Origin of threshold decryption without a trusted dealer",
+    "citation": "Torben Pryds Pedersen. A Threshold Cryptosystem without a Trusted Party. Advances in Cryptology — EUROCRYPT ’91, LNCS 547, pp. 522–526, 1991.",
+    "doi": "10.1007/3-540-46416-6_47",
+    "catalogId": "CL19773",
+    "checkedUtc": "2026-12-23",
+    "note": "Proposes a threshold cryptosystem in which the parties generate the key themselves, each sharing its own secret verifiably, so no trusted party ever holds the whole key. This is the setup behind Exhibit 1’s DKG mode, which the lab contrasts with a single trusted dealer."
+  },
+  {
+    "label": "Attack on key generation from parallel Feldman sharings",
+    "citation": "Rosario Gennaro, Stanisław Jarecki, Hugo Krawczyk, Tal Rabin. Secure Distributed Key Generation for Discrete-Log Based Cryptosystems. Journal of Cryptology 20(1), 2007, pp. 51–83.",
+    "doi": "10.1007/s00145-006-0347-3",
+    "catalogId": "CL16453",
+    "checkedUtc": "2026-12-23",
+    "note": "Shows that distributed key generation built from parallel Feldman sharings (Pedersen’s Joint-Feldman protocol) lets an adversary bias the generated key away from uniform, and gives a replacement protocol that keeps it uniform. Exhibit 1’s DKG follows the same pattern: every party acts as a Feldman dealer and the shares are summed."
+  },
+  {
+    "label": "Weak Fiat–Shamir attacks on Helios",
+    "citation": "David Bernhard, Olivier Pereira, Bogdan Warinschi. How Not to Prove Yourself: Pitfalls of the Fiat-Shamir Heuristic and Applications to Helios. Advances in Cryptology – ASIACRYPT 2012, LNCS 7658, pp. 626–643, 2012.",
+    "doi": "10.1007/978-3-642-34961-4_38",
+    "catalogId": "EP2016-0771",
+    "checkedUtc": "2026-12-23",
+    "note": "Shows that hashing only the prover’s commitment, and not the statement being proved, gives unsound proofs when a cheating prover can choose its statement, and that Helios’s use of this weak form lets malicious parties change an election result. Exhibit 6 hashes the full statement and election context into every ballot proof for this reason."
+  },
+  {
+    "label": "Ballot-replay attack on Helios ballot secrecy",
+    "citation": "Véronique Cortier, Ben Smyth. Attacking and Fixing Helios: An Analysis of Ballot Secrecy. 2011 IEEE 24th Computer Security Foundations Symposium (CSF), pp. 297–311, 2011.",
+    "doi": "10.1109/csf.2011.27",
+    "catalogId": "EP2010-0625",
+    "checkedUtc": "2026-12-23",
+    "note": "Finds a flaw in Helios 2.0, exploited in a mock election, in which an adversary casts a copy of another voter’s ballot and learns that voter’s choice from the tally, and gives a fix. Exhibit 6’s replay button tries such a copy under another voter index, and the index hashed into the proof makes it fail."
   }
 ]

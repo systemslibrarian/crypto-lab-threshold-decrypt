@@ -1,0 +1,26 @@
+[
+  {
+    "id": "shamir-gate",
+    "title": "Shamir Gate"
+  },
+  {
+    "id": "vss-gate",
+    "title": "VSS Gate"
+  },
+  {
+    "id": "frost-threshold",
+    "title": "FROST Threshold"
+  },
+  {
+    "id": "paillier-gate",
+    "title": "Paillier Gate"
+  },
+  {
+    "id": "elgamal-plain",
+    "title": "ElGamal Plain"
+  },
+  {
+    "id": "frozen-heart",
+    "title": "Frozen Heart"
+  }
+]

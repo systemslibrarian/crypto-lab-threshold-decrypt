@@ -47,15 +47,6 @@ npm install
 npm run dev
 ```
 
-## Related Demos
-- [crypto-lab-shamir-gate](https://systemslibrarian.github.io/crypto-lab-shamir-gate/) — the Shamir secret sharing this threshold scheme is built on.
-- [crypto-lab-vss-gate](https://systemslibrarian.github.io/crypto-lab-vss-gate/) — verifiable secret sharing, the dealer-integrity layer under distributed key generation.
-- [crypto-lab-frost-threshold](https://systemslibrarian.github.io/crypto-lab-frost-threshold/) — the signing counterpart: `t-of-n` threshold signatures instead of decryption.
-- [crypto-lab-paillier-gate](https://systemslibrarian.github.io/crypto-lab-paillier-gate/) — a single-key election tally with a MAC against outsider tampering; Exhibit 6 here addresses dishonest voters using validity proofs and a quorum.
-- [crypto-lab-elgamal-plain](https://systemslibrarian.github.io/crypto-lab-elgamal-plain/) — the base ElGamal scheme this demo runs in threshold form.
-
-- [crypto-lab-frozen-heart](https://systemslibrarian.github.io/crypto-lab-frozen-heart/) — why omitting the statement from a Fiat–Shamir transcript breaks its security claim.
-
 ## Verification
 The cryptographic core is covered by a Vitest suite (`npm test`) that exercises the ElGamal/AES-GCM round trip, Chaum-Pedersen proof acceptance and rejection (including the per-equation breakdown behind Exhibit 3), Shamir/Lagrange reconstruction, Feldman-VSS key generation, and the full `t`-of-`n` decryption path — plus a happy-dom UI smoke test of the demo wiring. The Exhibit 0 polynomial visualization runs the same Shamir construction over small integers and is separately tested to confirm `t` points reconstruct the exact secret while fewer admit distinct secrets. The same suite runs in CI on every push before deployment, alongside a strict axe-core WCAG 2.1 AA gate in the shipped dark theme.
 
@@ -80,11 +71,30 @@ npm run build   # type-check and produce the production bundle
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
 - **Shamir secret sharing.** Adi Shamir. How to share a secret. Communications of the ACM 22(11), 1979, pp. 612-613. [doi:10.1145/359168.359176](https://doi.org/10.1145/359168.359176). Original publication of the threshold sharing construction used in the lab.
 - **ElGamal construction.** T. Elgamal. A public key cryptosystem and a signature scheme based on discrete logarithms. IEEE Transactions on Information Theory, 1985, pp. 469-472. [doi:10.1109/TIT.1985.1057074](https://doi.org/10.1109/TIT.1985.1057074). Original construction reference for the group-based encryption example; the lab separately describes its curve-group adaptation.
 - **The share-verification layer.** Paul Feldman. A practical scheme for non-interactive verifiable secret sharing. 28th Annual Symposium on Foundations of Computer Science, pp. 427–438, 1987. [doi:10.1109/SFCS.1987.4](https://doi.org/10.1109/SFCS.1987.4). Feldman’s original verifiable secret-sharing construction grounds the coefficient commitments and share checks in the key-sharing layer. The lab separately defines its distributed dealing and threshold-decryption composition.
 - **Chaum–Pedersen proof foundation.** David Chaum, Torben Pryds Pedersen. Wallet Databases with Observers. CRYPTO ’92, LNCS 740, pp. 89–105, 1993. [doi:10.1007/3-540-48071-4_7](https://doi.org/10.1007/3-540-48071-4_7). Original source of the Chaum–Pedersen equality-of-discrete-logarithms proof used to verify partial decryptions. The lab separately specifies its non-interactive transcript and curve-group adaptation.
+- **Origin of threshold decryption without a trusted dealer.** Torben Pryds Pedersen. A Threshold Cryptosystem without a Trusted Party. Advances in Cryptology — EUROCRYPT ’91, LNCS 547, pp. 522–526, 1991. [doi:10.1007/3-540-46416-6_47](https://doi.org/10.1007/3-540-46416-6_47). Proposes a threshold cryptosystem in which the parties generate the key themselves, each sharing its own secret verifiably, so no trusted party ever holds the whole key. This is the setup behind Exhibit 1’s DKG mode, which the lab contrasts with a single trusted dealer.
+- **Attack on key generation from parallel Feldman sharings.** Rosario Gennaro, Stanisław Jarecki, Hugo Krawczyk, Tal Rabin. Secure Distributed Key Generation for Discrete-Log Based Cryptosystems. Journal of Cryptology 20(1), 2007, pp. 51–83. [doi:10.1007/s00145-006-0347-3](https://doi.org/10.1007/s00145-006-0347-3). Shows that distributed key generation built from parallel Feldman sharings (Pedersen’s Joint-Feldman protocol) lets an adversary bias the generated key away from uniform, and gives a replacement protocol that keeps it uniform. Exhibit 1’s DKG follows the same pattern: every party acts as a Feldman dealer and the shares are summed.
+- **Weak Fiat–Shamir attacks on Helios.** David Bernhard, Olivier Pereira, Bogdan Warinschi. How Not to Prove Yourself: Pitfalls of the Fiat-Shamir Heuristic and Applications to Helios. Advances in Cryptology – ASIACRYPT 2012, LNCS 7658, pp. 626–643, 2012. [doi:10.1007/978-3-642-34961-4_38](https://doi.org/10.1007/978-3-642-34961-4_38). Shows that hashing only the prover’s commitment, and not the statement being proved, gives unsound proofs when a cheating prover can choose its statement, and that Helios’s use of this weak form lets malicious parties change an election result. Exhibit 6 hashes the full statement and election context into every ballot proof for this reason.
+- **Ballot-replay attack on Helios ballot secrecy.** Véronique Cortier, Ben Smyth. Attacking and Fixing Helios: An Analysis of Ballot Secrecy. 2011 IEEE 24th Computer Security Foundations Symposium (CSF), pp. 297–311, 2011. [doi:10.1109/csf.2011.27](https://doi.org/10.1109/csf.2011.27). Finds a flaw in Helios 2.0, exploited in a mock election, in which an adversary casts a copy of another voter’s ballot and learns that voter’s choice from the tally, and gives a fix. Exhibit 6’s replay button tries such a copy under another voter index, and the index hashed into the proof makes it fail.
 
 <!-- END GENERATED FURTHER READING -->
 
 The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [Shamir Gate](https://systemslibrarian.github.io/crypto-lab-shamir-gate/)
+- [VSS Gate](https://systemslibrarian.github.io/crypto-lab-vss-gate/)
+- [FROST Threshold](https://systemslibrarian.github.io/crypto-lab-frost-threshold/)
+- [Paillier Gate](https://systemslibrarian.github.io/crypto-lab-paillier-gate/)
+- [ElGamal Plain](https://systemslibrarian.github.io/crypto-lab-elgamal-plain/)
+- [Frozen Heart](https://systemslibrarian.github.io/crypto-lab-frozen-heart/)
+
+<!-- END GENERATED RELATED DEMOS -->

@@ -95,6 +95,78 @@
       "editionNote": "CRYPTO 1992 proceedings published in 1993. Crossref omits the publication year; the year follows the publisher citation and copyright, not the 2001 archive date.",
       "catalogRowAtCheck": 47937,
       "catalogIdentityStatus": "Exact title and DOI matched to the current Master Catalog on 2026-12-22. Work/edition identity only; no PDF byte-equivalence claim."
+    },
+    {
+      "doi": "10.1007/3-540-46416-6_47",
+      "title": "A Threshold Cryptosystem without a Trusted Party",
+      "authors": [
+        "Torben Pryds Pedersen"
+      ],
+      "year": 1991,
+      "venue": "Advances in Cryptology — EUROCRYPT ’91, LNCS 547",
+      "publisher": "Springer",
+      "pages": "522–526",
+      "catalogId": "CL19773",
+      "citation": "Torben Pryds Pedersen. A Threshold Cryptosystem without a Trusted Party. Advances in Cryptology — EUROCRYPT ’91, LNCS 547, pp. 522–526, 1991.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-46416-6_47",
+      "editionNote": "OpenAlex matches the title, the author and pages 522–526, and lists the year as 2007, the date of the Springer online edition; the catalog row and the EUROCRYPT ’91 proceedings give 1991. OpenAlex has no abstract for this work."
+    },
+    {
+      "doi": "10.1007/s00145-006-0347-3",
+      "title": "Secure Distributed Key Generation for Discrete-Log Based Cryptosystems",
+      "authors": [
+        "Rosario Gennaro",
+        "Stanisław Jarecki",
+        "Hugo Krawczyk",
+        "Tal Rabin"
+      ],
+      "year": 2007,
+      "venue": "Journal of Cryptology",
+      "volume": "20",
+      "issue": "1",
+      "pages": "51–83",
+      "publisher": "Springer",
+      "catalogId": "CL16453",
+      "citation": "Rosario Gennaro, Stanisław Jarecki, Hugo Krawczyk, Tal Rabin. Secure Distributed Key Generation for Discrete-Log Based Cryptosystems. Journal of Cryptology 20(1), 2007, pp. 51–83.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/s00145-006-0347-3",
+      "editionNote": "OpenAlex matches the title, the authors, volume 20, issue 1 and pages 51–83, and lists 2006, the online-first date; the issue and the catalog row are 2007. OpenAlex has no abstract for this work."
+    },
+    {
+      "doi": "10.1007/978-3-642-34961-4_38",
+      "title": "How Not to Prove Yourself: Pitfalls of the Fiat-Shamir Heuristic and Applications to Helios",
+      "authors": [
+        "David Bernhard",
+        "Olivier Pereira",
+        "Bogdan Warinschi"
+      ],
+      "year": 2012,
+      "venue": "Advances in Cryptology – ASIACRYPT 2012, LNCS 7658",
+      "pages": "626–643",
+      "publisher": "Springer",
+      "catalogId": "EP2016-0771",
+      "citation": "David Bernhard, Olivier Pereira, Bogdan Warinschi. How Not to Prove Yourself: Pitfalls of the Fiat-Shamir Heuristic and Applications to Helios. Advances in Cryptology – ASIACRYPT 2012, LNCS 7658, pp. 626–643, 2012.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-642-34961-4_38",
+      "editionNote": "Title, authors, year 2012 and pages 626–643 match OpenAlex; the catalog row gives 2016, the year of the ePrint version, with the same DOI and the ASIACRYPT 2012 venue. OpenAlex has no abstract for this work."
+    },
+    {
+      "doi": "10.1109/csf.2011.27",
+      "title": "Attacking and Fixing Helios: An Analysis of Ballot Secrecy",
+      "authors": [
+        "Véronique Cortier",
+        "Ben Smyth"
+      ],
+      "year": 2011,
+      "venue": "2011 IEEE 24th Computer Security Foundations Symposium (CSF)",
+      "pages": "297–311",
+      "publisher": "IEEE",
+      "catalogId": "EP2010-0625",
+      "citation": "Véronique Cortier, Ben Smyth. Attacking and Fixing Helios: An Analysis of Ballot Secrecy. 2011 IEEE 24th Computer Security Foundations Symposium (CSF), pp. 297–311, 2011.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/csf.2011.27",
+      "editionNote": "Title, authors, year 2011 and pages 297–311 match OpenAlex; the catalog row gives 2010, the year of the ePrint version, and the same DOI and venue. The OpenAlex abstract describes the ballot-secrecy vulnerability, its exploitation in a mock election and the fix."
     }
   ],
   "catalogSelection": {
