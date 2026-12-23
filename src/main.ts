@@ -394,6 +394,9 @@ const focusedControlSelector = (): string | null => {
   const active = document.activeElement;
   if (!(active instanceof HTMLElement) || !app.contains(active)) return null;
   if (active.id) return `#${CSS.escape(active.id)}`;
+  if (active.classList.contains('exhibit-strip-item')) {
+    return `.exhibit-strip-item[href="${CSS.escape(active.getAttribute('href') ?? '')}"]`;
+  }
   for (const name of ['data-party', 'data-viz-share', 'data-dealer', 'data-voter', 'data-election-party']) {
     const value = active.getAttribute(name);
     if (value !== null) return `[${name}="${CSS.escape(value)}"]`;
@@ -406,6 +409,54 @@ const actionDisabled = (id: string, unavailable = false): string => {
   if (!state.busy) return '';
   // While work is pending, keep the initiating button in the keyboard order.
   return busyControlId === id ? 'aria-disabled="true"' : 'disabled';
+};
+
+/** One jump link per exhibit, in page order, numbered as the exhibit headings are (Exhibit 0 to 6). */
+const EXHIBIT_STRIP = `
+      <nav class="exhibit-strip" aria-label="Exhibits">
+        <ol role="list">
+          <li><a class="exhibit-strip-item" href="#exhibit-0"><span class="exhibit-strip-num" aria-hidden="true">00</span> Why t Points Pin a Secret</a></li>
+          <li><a class="exhibit-strip-item" href="#exhibit-1"><span class="exhibit-strip-num" aria-hidden="true">01</span> Distributed Key Generation</a></li>
+          <li><a class="exhibit-strip-item" href="#exhibit-2"><span class="exhibit-strip-num" aria-hidden="true">02</span> Encryption</a></li>
+          <li><a class="exhibit-strip-item" href="#exhibit-3"><span class="exhibit-strip-num" aria-hidden="true">03</span> Partial Decryption + NIZK Proofs</a></li>
+          <li><a class="exhibit-strip-item" href="#exhibit-4"><span class="exhibit-strip-num" aria-hidden="true">04</span> Threshold Combination</a></li>
+          <li><a class="exhibit-strip-item" href="#exhibit-5"><span class="exhibit-strip-num" aria-hidden="true">05</span> Security Model + Real-World Parallels</a></li>
+          <li><a class="exhibit-strip-item" href="#election"><span class="exhibit-strip-num" aria-hidden="true">06</span> Election Tally</a></li>
+        </ol>
+      </nav>`;
+
+/** The strip underlines the exhibit being read: the last one whose top has passed
+ * just under the sticky top bar (each section's scroll-margin-top is 5rem). The
+ * strip is re-rendered with #app, so this runs after every render and on scroll. */
+const markCurrentExhibit = (): void => {
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.exhibit-strip-item'));
+  let current = -1;
+  links.forEach((link, index) => {
+    const target = document.getElementById((link.getAttribute('href') ?? '').slice(1));
+    if (target && target.getBoundingClientRect().top <= 96) current = index;
+  });
+  links.forEach((link, index) => {
+    if (index === current) link.setAttribute('aria-current', 'true');
+    else link.removeAttribute('aria-current');
+  });
+};
+
+let stripFrame = 0;
+let stripWatched = false;
+const watchExhibitStrip = (): void => {
+  if (stripWatched || typeof window === 'undefined') return;
+  stripWatched = true;
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (stripFrame) return;
+      stripFrame = requestAnimationFrame(() => {
+        stripFrame = 0;
+        markCurrentExhibit();
+      });
+    },
+    { passive: true }
+  );
 };
 
 const render = (): void => {
@@ -476,8 +527,9 @@ const render = (): void => {
         </div>
         <ol class="steps" aria-label="Demo progress">${stepsHtml}</ol>
       </header>
+${EXHIBIT_STRIP}
 
-      <section class="panel" aria-label="Secret sharing intuition">
+      <section id="exhibit-0" class="panel" aria-label="Secret sharing intuition">
         <h2>Exhibit 0 — Why t Points Pin a Secret</h2>
         <p>Before any hex blobs: a <strong>share is a point on a hidden curve</strong>. Secret sharing hides a number (the secret) as the height of a random polynomial at x=0, and hands each party one point on that curve. A degree-${
           Math.min(state.threshold, state.viz.shares.length) - 1
@@ -512,7 +564,7 @@ const render = (): void => {
         <p class="meta">This is the same construction the real pipeline below runs — a random degree-(t-1) polynomial whose constant term is the secret — only with tiny integers so the curve is visible. The production version runs the identical algebra modulo the P-256 group order (≈2²⁵⁶), where the "curve" lives in a space too large to draw but obeys the same t-points rule.</p>
       </section>
 
-      <section class="panel">
+      <section id="exhibit-1" class="panel">
         <h2>Exhibit 1 — Distributed Key Generation ${badge(steps.keys)}</h2>
         <p>Every party runs a ${gloss(
           'Feldman-VSS dealer',
@@ -564,7 +616,7 @@ const render = (): void => {
         }
       </section>
 
-      <section class="panel ${canEncrypt ? '' : 'locked'}">
+      <section id="exhibit-2" class="panel ${canEncrypt ? '' : 'locked'}">
         <h2>Exhibit 2 — Encryption ${badge(steps.encrypted)}</h2>
         <p>Encrypt to the group public key. A single party trying to decrypt alone cannot succeed.</p>
         <label for="message">Message
@@ -588,7 +640,7 @@ const render = (): void => {
         ${state.soloResult ? `<p class="meta bad" aria-live="polite">${state.soloResult}</p>` : ''}
       </section>
 
-      <section class="panel ${canPartial ? '' : 'locked'}">
+      <section id="exhibit-3" class="panel ${canPartial ? '' : 'locked'}">
         <h2>Exhibit 3 — Partial Decryption + NIZK Proofs ${badge(allProofsValid())}</h2>
         <p>Each party computes a partial decryption d<sub>i</sub> = x<sub>i</sub>·c1 (its secret share times the ciphertext&rsquo;s c1) and attaches a ${gloss(
           'Chaum-Pedersen proof',
@@ -636,7 +688,7 @@ const render = (): void => {
         ${state.verified ? renderProofChecks() : ''}
       </section>
 
-      <section class="panel ${state.partials.length > 0 ? '' : 'locked'}">
+      <section id="exhibit-4" class="panel ${state.partials.length > 0 ? '' : 'locked'}">
         <h2>Exhibit 4 — Threshold Combination ${badge(steps.recovered)}</h2>
         <p>Pick a cooperating set. Lagrange interpolation recovers the plaintext only when ${state.threshold} or more <em>valid</em> partials combine.</p>
         ${
@@ -722,7 +774,7 @@ const render = (): void => {
         }
       </section>
 
-      <section class="panel" aria-label="Security analysis">
+      <section id="exhibit-5" class="panel" aria-label="Security analysis">
         <h2>Exhibit 5 — Security Model + Real-World Parallels</h2>
         <p>${comparison.structuralParallel}</p>
         <label for="compromised"><span class="label-row">Compromised parties <span class="val">${state.compromised}</span></span>
@@ -749,6 +801,7 @@ const render = (): void => {
   bind();
   const election = state.election;
   bindElection(election, () => state.dkg, render, () => state.election === election);
+  markCurrentExhibit();
   if (focusedControl) {
     const replacement = app.querySelector<HTMLElement>(focusedControl);
     const fallback = focusedControl === '#reset' ? app.querySelector<HTMLElement>('#run-dkg') : null;
@@ -1201,6 +1254,7 @@ export const mount = (): void => {
   pipelineGeneration += 1;
   state = initialState();
   render();
+  watchExhibitStrip();
 };
 
 // Auto-mount in the browser; tests import { mount } and drive it directly.
