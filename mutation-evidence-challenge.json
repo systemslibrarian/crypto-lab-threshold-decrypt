@@ -1,0 +1,40 @@
+{
+  "recordedAt": "2026-12-28T00:01:29.809Z",
+  "testFile": "src/challenge",
+  "sourceSha256": "6fc1391a31145dbcb4bb888add1cc6b50ca7350972a705292ec9e559dc7b15f7",
+  "baselineArtifactSha256": "c42aea8897842052b873060c5bede41ec26a4a34059a35291cdd7ddc8a3332e9",
+  "restoredArtifactSha256": "c42aea8897842052b873060c5bede41ec26a4a34059a35291cdd7ddc8a3332e9",
+  "mutations": [
+    {
+      "name": "a game with a wrong prediction is won",
+      "file": "src/challenge/scenario-game.ts",
+      "artifactSha256": "2af1ffcf6f9ef532107838fe9e0584b2023507bd2012a3f045f027e1a4e8f332",
+      "failedTest": "is won only when every prediction is right"
+    },
+    {
+      "name": "a wrong prediction counts as right",
+      "file": "src/challenge/scenario-game.ts",
+      "artifactSha256": "c94db5af0f802fa5d1cf2761978cfb088fd026129979adc8d085acdcafbc4c74",
+      "failedTest": "is won only when every prediction is right"
+    },
+    {
+      "name": "a changed ballot is sent as it was",
+      "file": "src/challenge/ballots-and-quorums.ts",
+      "artifactSha256": "948135851a00dd527bc6ddc0c8046b48851470e5be7e898bfa91be540754a86e",
+      "failedTest": "reproduces every election that was worked out by hand, with the real proofs"
+    },
+    {
+      "name": "every partial decryption is made for the total",
+      "file": "src/challenge/ballots-and-quorums.ts",
+      "artifactSha256": "c64e7dd885a15f4e6f5643ebe13052aa17db73fa935517bc0bbd3ec7ca872ce7",
+      "failedTest": "reproduces every election that was worked out by hand, with the real proofs"
+    },
+    {
+      "name": "bad partial decryptions are kept",
+      "file": "src/challenge/ballots-and-quorums.ts",
+      "artifactSha256": "cfa0f9328491dc7210460e68d708c568e807297257ba1a35a12beb318e557ae9",
+      "failedTest": "reproduces every election that was worked out by hand, with the real proofs"
+    }
+  ],
+  "allKilled": true
+}

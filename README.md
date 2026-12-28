@@ -22,6 +22,29 @@ Start with **Exhibit 0**, the polynomial explorer: toggle share dots on and off 
 
 In Exhibit 6, cast the votes, tally the encrypted ballots, and open the total with the selected quorum; then try an over-vote with proof checking off and on, replay a ballot at another voter index, or reveal one voter's randomness to check a transferable receipt.
 
+## Challenge: Ballots and Quorums
+
+The [Challenge panel](https://systemslibrarian.github.io/crypto-lab-threshold-decrypt/#challenge) lets students write and run Python in the page. It has one exercise, at advanced level.
+
+| The program receives | It must return |
+| --- | --- |
+| one election: five ballots, each with the way its proof was made, and three groups of parties with the partial decryptions that they send | a list of eight answers: `True` for a ballot that is counted, and `True` for a group that opens the total |
+
+A game is won only when all answers agree with the lab. The lab computes no outcome before it has the answers. It then runs the whole election with the code of Exhibits 1 to 6: it makes the shared key, encrypts and proves each ballot, checks the ballot box, and lets each group open the total.
+
+| Program | Predicted wins | Why |
+| --- | --- | --- |
+| The worked solution | every game | A ballot counts when its proof was made for exactly this ballot, this voter and this election. A group opens the total when enough of its own partial decryptions are valid. |
+| The starter, which answers `False` for everything | none | In every game at least two ballots are counted. |
+| A program that counts the parties and not the valid proofs | none | Every game has a group that is large enough but sends bad partial decryptions. |
+| The best guess without the facts | 1 in 120 | The answers are drawn first, and the 120 possible lists are equally likely. |
+
+The page counts wins over 10 to 20 fresh games and shows the success rate with a 95% interval. An exception, a wrong return type or a timeout stops the run as an error and is never counted as a win. The result is about what the checks accept. It says nothing about parties that work together to read a single ballot.
+
+The rules of the game are in `src/challenge/ballots-and-quorums.ts`. Python runs in the browser with Pyodide, which is served from this site and is loaded only after the first run.
+
+**Python kit.** The panel links to `threshold-decrypt-python-kit.zip`, which plays the same game on your own computer. It needs Python 3.10 or newer and nothing else, so it works with powers modulo a 256-bit prime and not on the P-256 curve. Its source is in [`python/`](python/), with its own [README](python/README.md).
+
 ## What Can Go Wrong
 - A ballot box that sums without checking validity proofs can count a dishonest voter's encrypted 2 or −1, even when every threshold partial verifies. A MAC from that same voter cannot prove the value is a permitted vote.
 - A Fiat–Shamir proof must bind the whole statement and election context. This exhibit hashes the domain tag, election id, voter index, generator, group public key, ciphertext and all four commitments.
@@ -49,6 +72,13 @@ npm run dev
 
 ## Verification
 The cryptographic core is covered by a Vitest suite (`npm test`) that exercises the ElGamal/AES-GCM round trip, Chaum-Pedersen proof acceptance and rejection (including the per-equation breakdown behind Exhibit 3), Shamir/Lagrange reconstruction, Feldman-VSS key generation, and the full `t`-of-`n` decryption path — plus a happy-dom UI smoke test of the demo wiring. The Exhibit 0 polynomial visualization runs the same Shamir construction over small integers and is separately tested to confirm `t` points reconstruct the exact secret while fewer admit distinct secrets. The same suite runs in CI on every push before deployment, alongside a strict axe-core WCAG 2.1 AA gate in the shipped dark theme.
+
+The Challenge adds:
+
+- 11 unit tests: scenarios worked out by hand and run with the lab's own code, the win and lose check, fresh scenarios, and every refused answer.
+- 16 tests of the Python kit, which run with `npm test` and need only Python 3.10 or newer.
+- 13 browser tests that run real Python in the page, with an axe check of the finished panel at three widths.
+- `npm run test:challenge-mutations`, which makes 5 deliberate mistakes in the rules, one at a time, and requires a named test to fail for each. The record is `mutation-evidence-challenge.json`.
 
 The election extension adds an independent verifier built directly from Noble P-256 points and Node SHA-256, twenty randomized seven-voter elections, all-zero/infinity and out-of-range cases, replay rejection, and public receipt checks. Browser tests independently verify every displayed ballot, all aggregate partial proofs, Lagrange combination, bounded search and the receipt equations. They also cover stale asynchronous results, key and input retirement, and no-op edits. Accessibility drives the entire old and new workflow at desktop/380px and the election at 320px.
 

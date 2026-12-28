@@ -422,6 +422,7 @@ const EXHIBIT_STRIP = `
           <li><a class="exhibit-strip-item" href="#exhibit-4"><span class="exhibit-strip-num" aria-hidden="true">04</span> Threshold Combination</a></li>
           <li><a class="exhibit-strip-item" href="#exhibit-5"><span class="exhibit-strip-num" aria-hidden="true">05</span> Security Model + Real-World Parallels</a></li>
           <li><a class="exhibit-strip-item" href="#election"><span class="exhibit-strip-num" aria-hidden="true">06</span> Election Tally</a></li>
+          <li><a class="exhibit-strip-item" href="#challenge"><span class="exhibit-strip-num" aria-hidden="true">07</span> Challenge</a></li>
         </ol>
       </nav>`;
 
@@ -525,6 +526,7 @@ const render = (): void => {
             <p class="cl-hero-why-text">With at least two shares required, a single party cannot decrypt through this protocol. A t-of-n quorum tolerates up to n − t unavailable parties. Below the threshold, the P-256 exhibit relies on computational confidentiality.</p>
           </aside>
         </div>
+        <div class="challenge-callout"><a href="#challenge">\u{1F3AF} Challenge \u2014 write your own attack in Python and measure it \u2192</a></div>
         <ol class="steps" aria-label="Demo progress">${stepsHtml}</ol>
       </header>
 ${EXHIBIT_STRIP}

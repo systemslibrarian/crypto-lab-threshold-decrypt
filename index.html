@@ -139,6 +139,9 @@
     <a class="skip-link" href="#main-content">Skip to main content</a>
     <div class="page-column">
     <div id="app"></div>
+    <!-- The Challenge. src/challenge-entry.ts fills it. It stands outside #app, which is redrawn on every action. -->
+    <section id="challenge"></section>
+
     <!-- BEGIN GENERATED FURTHER READING -->
 
 <section id="further-reading" aria-labelledby="further-reading-title">
@@ -179,5 +182,6 @@
     </footer>
     </div>
     <script type="module" src="/src/main.ts"></script>
+    <script type="module" src="/src/challenge-entry.ts"></script>
   </body>
 </html>

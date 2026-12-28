@@ -1,0 +1,595 @@
+{
+ "about": "Elections with answers worked out by hand. The page and the kit both have to reproduce them.",
+ "elections": [
+  {
+   "why": "Only the over-vote is rejected. With a threshold of 2, two valid partial decryptions open the total and a bad third one does no harm.",
+   "scene": {
+    "election": "election-1",
+    "parties": 4,
+    "threshold": 2,
+    "ballots": [
+     {
+      "voter": 1,
+      "vote": 1,
+      "proof": "prover",
+      "proof_voter": 1,
+      "proof_election": "election-1",
+      "changed_after_proof": false,
+      "receipt_shown": false
+     },
+     {
+      "voter": 2,
+      "vote": 2,
+      "proof": "simulator",
+      "proof_voter": 2,
+      "proof_election": "election-1",
+      "changed_after_proof": false,
+      "receipt_shown": false
+     },
+     {
+      "voter": 3,
+      "vote": 0,
+      "proof": "prover",
+      "proof_voter": 3,
+      "proof_election": "election-1",
+      "changed_after_proof": false,
+      "receipt_shown": false
+     },
+     {
+      "voter": 4,
+      "vote": 1,
+      "proof": "prover",
+      "proof_voter": 4,
+      "proof_election": "election-1",
+      "changed_after_proof": false,
+      "receipt_shown": true
+     },
+     {
+      "voter": 5,
+      "vote": 1,
+      "proof": "prover",
+      "proof_voter": 5,
+      "proof_election": "election-1",
+      "changed_after_proof": false,
+      "receipt_shown": false
+     }
+    ],
+    "attempts": [
+     {
+      "name": "A1",
+      "partials": [
+       {
+        "party": 1,
+        "secret": "own share",
+        "opened": "total",
+        "changed_after_proof": false
+       },
+       {
+        "party": 2,
+        "secret": "own share",
+        "opened": "total",
+        "changed_after_proof": false
+       }
+      ]
+     },
+     {
+      "name": "A2",
+      "partials": [
+       {
+        "party": 3,
+        "secret": "own share",
+        "opened": "total",
+        "changed_after_proof": false
+       }
+      ]
+     },
+     {
+      "name": "A3",
+      "partials": [
+       {
+        "party": 1,
+        "secret": "own share",
+        "opened": "total",
+        "changed_after_proof": true
+       },
+       {
+        "party": 3,
+        "secret": "own share",
+        "opened": "total",
+        "changed_after_proof": false
+       },
+       {
+        "party": 4,
+        "secret": "own share",
+        "opened": "total",
+        "changed_after_proof": false
+       }
+      ]
+     }
+    ]
+   },
+   "counted": [
+    true,
+    false,
+    true,
+    true,
+    true
+   ],
+   "opens": [
+    true,
+    false,
+    true
+   ],
+   "opened_total": [
+    3,
+    null,
+    3
+   ]
+  },
+  {
+   "why": "A cancelling vote of -1, a copied ballot and a proof from another election are rejected. Partials for the wrong ciphertext or from a made-up secret do not help.",
+   "scene": {
+    "election": "election-7",
+    "parties": 5,
+    "threshold": 3,
+    "ballots": [
+     {
+      "voter": 1,
+      "vote": 1,
+      "proof": "prover",
+      "proof_voter": 1,
+      "proof_election": "election-7",
+      "changed_after_proof": false,
+      "receipt_shown": false
+     },
+     {
+      "voter": 2,
+      "vote": 1,
+      "proof": "prover",
+      "proof_voter": 1,
+      "proof_election": "election-7",
+      "changed_after_proof": false,
+      "receipt_shown": false
+     },
+     {
+      "voter": 3,
+      "vote": -1,
+      "proof": "simulator",
+      "proof_voter": 3,
+      "proof_election": "election-7",
+      "changed_after_proof": false,
+      "receipt_shown": false
+     },
+     {
+      "voter": 4,
+      "vote": 1,
+      "proof": "prover",
+      "proof_voter": 4,
+      "proof_election": "election-6",
+      "changed_after_proof": false,
+      "receipt_shown": false
+     },
+     {
+      "voter": 5,
+      "vote": 1,
+      "proof": "prover",
+      "proof_voter": 5,
+      "proof_election": "election-7",
+      "changed_after_proof": false,
+      "receipt_shown": true
+     }
+    ],
+    "attempts": [
+     {
+      "name": "A1",
+      "partials": [
+       {
+        "party": 1,
+        "secret": "own share",
+        "opened": "total",
+        "changed_after_proof": false
+       },
+       {
+        "party": 2,
+        "secret": "own share",
+        "opened": "total",
+        "changed_after_proof": false
+       },
+       {
+        "party": 3,
+        "secret": "own share",
+        "opened": "ballot 1",
+        "changed_after_proof": false
+       }
+      ]
+     },
+     {
+      "name": "A2",
+      "partials": [
+       {
+        "party": 2,
+        "secret": "own share",
+        "opened": "total",
+        "changed_after_proof": false
+       },
+       {
+        "party": 3,
+        "secret": "own share",
+        "opened": "total",
+        "changed_after_proof": false
+       },
+       {
+        "party": 4,
+        "secret": "made up",
+        "opened": "total",
+        "changed_after_proof": false
+       },
+       {
+        "party": 5,
+        "secret": "own share",
+        "opened": "total",
+        "changed_after_proof": false
+       }
+      ]
+     },
+     {
+      "name": "A3",
+      "partials": [
+       {
+        "party": 1,
+        "secret": "made up",
+        "opened": "total",
+        "changed_after_proof": false
+       },
+       {
+        "party": 2,
+        "secret": "own share",
+        "opened": "ballot 5",
+        "changed_after_proof": false
+       },
+       {
+        "party": 4,
+        "secret": "own share",
+        "opened": "total",
+        "changed_after_proof": false
+       },
+       {
+        "party": 5,
+        "secret": "own share",
+        "opened": "total",
+        "changed_after_proof": true
+       }
+      ]
+     }
+    ]
+   },
+   "counted": [
+    true,
+    false,
+    false,
+    false,
+    true
+   ],
+   "opens": [
+    false,
+    true,
+    false
+   ],
+   "opened_total": [
+    null,
+    2,
+    null
+   ]
+  },
+  {
+   "why": "A new encryption of the same vote needs a new proof. All counted votes are 0, so the total opens as 0.",
+   "scene": {
+    "election": "election-3",
+    "parties": 5,
+    "threshold": 4,
+    "ballots": [
+     {
+      "voter": 1,
+      "vote": 0,
+      "proof": "prover",
+      "proof_voter": 1,
+      "proof_election": "election-3",
+      "changed_after_proof": false,
+      "receipt_shown": false
+     },
+     {
+      "voter": 2,
+      "vote": 1,
+      "proof": "prover",
+      "proof_voter": 2,
+      "proof_election": "election-3",
+      "changed_after_proof": true,
+      "receipt_shown": false
+     },
+     {
+      "voter": 3,
+      "vote": 1,
+      "proof": "simulator",
+      "proof_voter": 3,
+      "proof_election": "election-3",
+      "changed_after_proof": false,
+      "receipt_shown": false
+     },
+     {
+      "voter": 4,
+      "vote": 0,
+      "proof": "prover",
+      "proof_voter": 4,
+      "proof_election": "election-3",
+      "changed_after_proof": false,
+      "receipt_shown": true
+     },
+     {
+      "voter": 5,
+      "vote": 0,
+      "proof": "prover",
+      "proof_voter": 5,
+      "proof_election": "election-3",
+      "changed_after_proof": true,
+      "receipt_shown": true
+     }
+    ],
+    "attempts": [
+     {
+      "name": "A1",
+      "partials": [
+       {
+        "party": 1,
+        "secret": "own share",
+        "opened": "total",
+        "changed_after_proof": false
+       },
+       {
+        "party": 2,
+        "secret": "own share",
+        "opened": "total",
+        "changed_after_proof": false
+       },
+       {
+        "party": 3,
+        "secret": "own share",
+        "opened": "total",
+        "changed_after_proof": false
+       },
+       {
+        "party": 4,
+        "secret": "own share",
+        "opened": "total",
+        "changed_after_proof": false
+       }
+      ]
+     },
+     {
+      "name": "A2",
+      "partials": [
+       {
+        "party": 1,
+        "secret": "own share",
+        "opened": "total",
+        "changed_after_proof": false
+       },
+       {
+        "party": 3,
+        "secret": "own share",
+        "opened": "total",
+        "changed_after_proof": false
+       },
+       {
+        "party": 5,
+        "secret": "own share",
+        "opened": "total",
+        "changed_after_proof": false
+       }
+      ]
+     },
+     {
+      "name": "A3",
+      "partials": [
+       {
+        "party": 1,
+        "secret": "own share",
+        "opened": "total",
+        "changed_after_proof": false
+       },
+       {
+        "party": 2,
+        "secret": "own share",
+        "opened": "ballot 2",
+        "changed_after_proof": false
+       },
+       {
+        "party": 3,
+        "secret": "own share",
+        "opened": "total",
+        "changed_after_proof": false
+       },
+       {
+        "party": 4,
+        "secret": "own share",
+        "opened": "total",
+        "changed_after_proof": false
+       },
+       {
+        "party": 5,
+        "secret": "own share",
+        "opened": "total",
+        "changed_after_proof": false
+       }
+      ]
+     }
+    ]
+   },
+   "counted": [
+    true,
+    false,
+    false,
+    true,
+    false
+   ],
+   "opens": [
+    true,
+    false,
+    true
+   ],
+   "opened_total": [
+    0,
+    null,
+    0
+   ]
+  },
+  {
+   "why": "Two ballots count. Three parties with one bad partial are one short of a threshold of three.",
+   "scene": {
+    "election": "election-9",
+    "parties": 4,
+    "threshold": 3,
+    "ballots": [
+     {
+      "voter": 1,
+      "vote": 2,
+      "proof": "simulator",
+      "proof_voter": 1,
+      "proof_election": "election-9",
+      "changed_after_proof": false,
+      "receipt_shown": true
+     },
+     {
+      "voter": 2,
+      "vote": 1,
+      "proof": "prover",
+      "proof_voter": 5,
+      "proof_election": "election-9",
+      "changed_after_proof": false,
+      "receipt_shown": false
+     },
+     {
+      "voter": 3,
+      "vote": 1,
+      "proof": "prover",
+      "proof_voter": 3,
+      "proof_election": "election-9",
+      "changed_after_proof": false,
+      "receipt_shown": true
+     },
+     {
+      "voter": 4,
+      "vote": 0,
+      "proof": "simulator",
+      "proof_voter": 4,
+      "proof_election": "election-9",
+      "changed_after_proof": false,
+      "receipt_shown": false
+     },
+     {
+      "voter": 5,
+      "vote": 1,
+      "proof": "prover",
+      "proof_voter": 5,
+      "proof_election": "election-9",
+      "changed_after_proof": false,
+      "receipt_shown": false
+     }
+    ],
+    "attempts": [
+     {
+      "name": "A1",
+      "partials": [
+       {
+        "party": 1,
+        "secret": "own share",
+        "opened": "total",
+        "changed_after_proof": false
+       },
+       {
+        "party": 2,
+        "secret": "own share",
+        "opened": "total",
+        "changed_after_proof": true
+       },
+       {
+        "party": 4,
+        "secret": "own share",
+        "opened": "total",
+        "changed_after_proof": false
+       }
+      ]
+     },
+     {
+      "name": "A2",
+      "partials": [
+       {
+        "party": 1,
+        "secret": "own share",
+        "opened": "total",
+        "changed_after_proof": false
+       },
+       {
+        "party": 2,
+        "secret": "own share",
+        "opened": "total",
+        "changed_after_proof": false
+       },
+       {
+        "party": 3,
+        "secret": "own share",
+        "opened": "total",
+        "changed_after_proof": false
+       },
+       {
+        "party": 4,
+        "secret": "made up",
+        "opened": "total",
+        "changed_after_proof": false
+       }
+      ]
+     },
+     {
+      "name": "A3",
+      "partials": [
+       {
+        "party": 2,
+        "secret": "own share",
+        "opened": "total",
+        "changed_after_proof": false
+       },
+       {
+        "party": 3,
+        "secret": "own share",
+        "opened": "total",
+        "changed_after_proof": false
+       },
+       {
+        "party": 4,
+        "secret": "own share",
+        "opened": "total",
+        "changed_after_proof": false
+       }
+      ]
+     }
+    ]
+   },
+   "counted": [
+    false,
+    false,
+    true,
+    false,
+    true
+   ],
+   "opens": [
+    false,
+    true,
+    true
+   ],
+   "opened_total": [
+    null,
+    2,
+    2
+   ]
+  }
+ ]
+}
